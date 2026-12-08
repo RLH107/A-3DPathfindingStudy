@@ -38,12 +38,25 @@ public class Pathfinding
     /// ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// </summary>
 
-    public List<Vector3> FindPath(Vector3 startPos, Vector3 endPos) // Returns a list of Vector3 positions representing the path from startPos to endPos
+    public List<Vector3> FindPathVector(Vector3 startPos, Vector3 endPos) // Returns a list of Vector3 positions representing the path from startPos to endPos
     {
         grid_.GetXYZ(startPos, out int startX, out int startY, out int startZ);
         grid_.GetXYZ(endPos, out int endX, out int endY, out int endZ);
         if (debug) Debug.Log($"startPos = {startPos} endPos = {endPos} startX = {startX} startY = {startY} startZ = {startZ} endX = {endX} endY = {endY} endZ = {endZ}");
-        List<Cell_> pathCells = FindPath(startX, 0, startZ, endX, 0, endZ);
+        List<Cell_> pathCells = FindPathXYZ(startX, startY, startZ, endX, endY, endZ);
+
+        // Convert the list of cells to a list of Vector3 positions
+        List<Vector3> pathPositions = new List<Vector3>();
+        foreach (Cell_ cell in pathCells)
+        {
+            pathPositions.Add(grid_.CellWorldPosition(cell.x, cell.y, cell.z));
+        }
+        // Return the first position in the path as the next target position
+        return pathPositions;
+    }
+    public List<Vector3> FindPathVector(int startX, int startY, int startZ, int endX, int endY, int endZ) // Returns a list of Vector3 positions representing the path from startPos to endPos
+    {
+        List<Cell_> pathCells = FindPathXYZ(startX, startY, startZ, endX, endY, endZ);
 
         // Convert the list of cells to a list of Vector3 positions
         List<Vector3> pathPositions = new List<Vector3>();
@@ -55,7 +68,7 @@ public class Pathfinding
         return pathPositions;
     }
 
-    public List<Cell_> FindPath(int startX, int startY, int startZ, int endX, int endY, int endZ)
+    public List<Cell_> FindPathXYZ(int startX, int startY, int startZ, int endX, int endY, int endZ)
     {
         Cell_ startCell = grid_.ReturnCell(startX, startY, startZ);//Get Start Cell
         Cell_ endCell = grid_.ReturnCell(endX, endY, endZ);//Get End Cell
@@ -328,7 +341,7 @@ public class Pathfinding
                 {
                     if (i < path.Count - 1)
                     {
-                        Debug.DrawLine(grid_.CellWorldPosition(path[i].x, path[i].y, path[i].z), grid_.CellWorldPosition(path[i + 1].x, path[i + 1].y, path[i + 1].z), Color.blue, 30f);
+                        Debug.DrawLine(grid_.CellWorldPosition(path[i].x, path[i].y, path[i].z), grid_.CellWorldPosition(path[i + 1].x, path[i + 1].y, path[i + 1].z), Color.red, 120f);
                     }
                 }
             }

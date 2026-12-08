@@ -1,11 +1,18 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerPathControl : MonoBehaviour
+public class PathFolowerController : MonoBehaviour
 {
+    // Script Que controla e gerencia o script PathFolower
+    //      Este script é responsável por gerenciar o PathFolower,
+    //      que é um componente que permite que um GameObject siga um caminho definido por uma série de pontos.
+    //      Ele fornece métodos para configurar o PathFolower,
+    //      definir um novo alvo e iniciar a busca de caminho.
+
     private Grid_Generator gridGen;
     public PathFolower pathFolower;
+
+
 
     private Vector3 targetPos;
     private Action afterWalkCall;
@@ -17,7 +24,7 @@ public class PlayerPathControl : MonoBehaviour
     //private bool debug = true; /**/
     /////////////////////////////////////
 
-    public void pathFolowerSetUp(Grid_Generator gridGen, Action afterWalkCall)
+    public void pathFolowerControllerSetUp(Grid_Generator gridGen, Action afterWalkCall = null)
     {
         this.gridGen = gridGen;
         this.afterWalkCall = afterWalkCall;

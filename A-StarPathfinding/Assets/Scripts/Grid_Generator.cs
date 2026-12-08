@@ -8,17 +8,29 @@ using UnityEngine;
 public class Grid_Generator : MonoBehaviour
 {
     //grid information
+    [Header("Grid Settings")]
     public Vector3 gridSize;  // The size of the grid in terms of number of cells in each dimension (x, y, z)
     public Vector3 gridCenterOffset; // The offset to apply to the grid's center position relative to the GameObject's position
     public float cellSize = 1f; // The size of each cell in the grid
     public float cellHeightOverrite = 0f;
+
+    [Header("Path Positions")]
+    public int StartX, StartY, StartZ, EndX, EndY, EndZ; // Starting and ending coordinates for the pathfinding
+
+    private List<Vector3> path = new List<Vector3>(); // List to store the spawn positions of the cells in the grid
+
+    [Header("Follower PREFAB")]
+    public GameObject pathFolowerPrefab; // The prefab for the path-following object to be spawned in the grid
+    private GameObject PathFolowerSpaned;
     public Grid_ grid { get; private set; }
     
     ////////////////////////////////////
     /**/ public bool debug = true; /**/         // Debugging flag to enable or disable debug logs & other debug features
-    ////////////////////////////////////
+                                                ////////////////////////////////////
 
-    
+
+
+
     ///////////////////////////////////////////////////////////////////////////
     /// ------------------ Unity Lifecycle Methods -----------------
     ///////////////////////////////////////////////////////////////////////////
@@ -36,12 +48,40 @@ public class Grid_Generator : MonoBehaviour
         grid = new Grid_(gridSize, cellSize, cellHeightOverrite, initialOrigin, this.gameObject);
         UpdateGrid();
     }
+
+    //////////////////////////////////////////////////////////////////////
+    // ----------------- Menu Methods ----------------- //
+    //////////////////////////////////////////////////////////////////////
     public void FindPath()
     {
         if (grid == null) return;
 
-        grid.pathfinding.FindPath(0,0,0,3,4,4);
+ 
+        path = grid.pathfinding.FindPathVector(StartX, StartY, StartZ, EndX, EndY, EndZ);
     }
+    public void SpawnPathFollowingObject()
+    {
+        if(PathFolowerSpaned != null)
+        {
+            Destroy(PathFolowerSpaned);
+        }
+        if (grid == null) return;
+        if (gridSize == Vector3.zero)
+        {
+            Debug.LogError("Grid Size is not set. Cannot spawn path-following object.");
+            return;
+        }
+        if (pathFolowerPrefab == null)
+        {
+            Debug.LogError("PathFollower Prefab is not assigned.");
+            return;
+        }
+        PathFolowerSpaned = Instantiate(pathFolowerPrefab, transform.position, Quaternion.identity);
+        PathFolowerSpaned.GetComponent<PathFolowerController>().pathFolowerControllerSetUp(this);
+
+    }
+
+
 
     //////////////////////////////////////////////////////////////////////
     // ----------------- Grid methods --------------------------------- //
@@ -50,20 +90,8 @@ public class Grid_Generator : MonoBehaviour
     {
         grid.UpdateGrid();
     }
-    /*
-    public Vector3 GetCenteredOriginPosition()
-    {
-        // Metade do tamanho total do grid em X e Z usando apenas cellSize
-        float halfWidth = ((gridSize.x * cellSize) * 0.5f);
-        float halfDepth = ((gridSize.z * cellSize) * 0.5f);
 
 
-        // Adiciona metade da extensão em X e Z para centralizar; mantém o Y no nível do objeto
-        Vector3 offsetToOrigin = new Vector3(halfWidth, -0.1f, halfDepth);
-
-        return transform.position - offsetToOrigin;
-    }
-    */
 
     /////////////////////////////////////////////////////////////
     // ----------------- GridDebugFuiinction ----------------- //               <== UPDATE NEEDET : 
@@ -104,4 +132,5 @@ public class Grid_Generator : MonoBehaviour
         Debug.LogError($"Grid is null or empty. Cannot cycle through spawn positions.");
         return Vector3.zero; // Return a default value if the grid is null or empty
     }
+    // Add debugging visualization in the editor to show the grid and pathfinding results
 }

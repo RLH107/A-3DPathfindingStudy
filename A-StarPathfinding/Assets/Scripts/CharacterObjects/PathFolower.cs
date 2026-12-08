@@ -29,12 +29,12 @@ public class PathFolower : MonoBehaviour
     /////////////////////////////
     private bool debug = true; // Debugging flag to enable or disable debug logs and other debug features
     /////////////////////////////
-    public void pathFolowerSetUp(Grid_Generator gridGen, Vector3 targetPosition, int ReducePathOveride, Action afterWalkCall)
+    public void pathFolowerSetUp(Grid_Generator gridGen, Vector3 targetPosition, int ReducePathOveride, Action afterWalkCall = null)
     {
         this.grid = gridGen.grid;
         pathFolowerSetUp(targetPosition, ReducePathOveride, afterWalkCall);
     }
-    public void pathFolowerSetUp(Vector3 targetPosition, int ReducePathOveride, Action afterWalkCall)
+    public void pathFolowerSetUp(Vector3 targetPosition, int ReducePathOveride, Action afterWalkCall = null)
     {
         //set up 
         this.targetPosition = targetPosition;
@@ -46,7 +46,7 @@ public class PathFolower : MonoBehaviour
     {
         if (isThereTarget)
         {
-            path = grid.pathfinding.FindPath(transform.position, new Vector3(this.targetPosition.x, grid.CellWorldPosition(0, 0, 0).y, this.targetPosition.z)); // 
+            path = grid.pathfinding.FindPathVector(transform.position, new Vector3(this.targetPosition.x, grid.CellWorldPosition(0, 0, 0).y, this.targetPosition.z)); // 
             if (ReducePathOveride > 0)
             {
                 path.RemoveAt(path.Count - ReducePathOveride);
@@ -59,7 +59,7 @@ public class PathFolower : MonoBehaviour
     {
         if (isThereTarget)
         {
-            path = grid.pathfinding.FindPath(a, b); // 
+            path = grid.pathfinding.FindPathVector(a, b); // 
             if (ReducePathOveride > 0)
             {
                 path.RemoveAt(path.Count - ReducePathOveride);
@@ -76,7 +76,7 @@ public class PathFolower : MonoBehaviour
     {
         if (isThereTarget && targetPosition != Vector3.negativeInfinity)
         {
-            path = grid.pathfinding.FindPath(transform.position, new Vector3(this.targetPosition.x, grid.CellWorldPosition(0, 0, 0).y, this.targetPosition.z)); // 
+            path = grid.pathfinding.FindPathVector(transform.position, new Vector3(this.targetPosition.x, grid.CellWorldPosition(0, 0, 0).y, this.targetPosition.z)); // 
             path.RemoveAt(path.Count - 1);
             if (debug) Debug.Log($"[{gameObject.name}]Path found with {path.Count} points");
         }

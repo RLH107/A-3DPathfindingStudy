@@ -261,8 +261,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 4427402358823118553, guid: daf239d71f7777b48960ffb3a3b7eade, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3.2166889
+      objectReference: {fileID: 0}
+    - target: {fileID: 4427402358823118553, guid: daf239d71f7777b48960ffb3a3b7eade, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.3174055
+      value: 0.7813005
       objectReference: {fileID: 0}
     - target: {fileID: 4427402358823118553, guid: daf239d71f7777b48960ffb3a3b7eade, type: 3}
       propertyPath: m_LocalScale.z
@@ -270,7 +274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4427402358823118553, guid: daf239d71f7777b48960ffb3a3b7eade, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.152
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4427402358823118553, guid: daf239d71f7777b48960ffb3a3b7eade, type: 3}
       propertyPath: m_LocalPosition.y
@@ -278,7 +282,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4427402358823118553, guid: daf239d71f7777b48960ffb3a3b7eade, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.597
+      value: 7.223
       objectReference: {fileID: 0}
     - target: {fileID: 4427402358823118553, guid: daf239d71f7777b48960ffb3a3b7eade, type: 3}
       propertyPath: m_LocalRotation.w
@@ -378,10 +382,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6a4a8957bae02c429bd101d733e2833, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grid_Generator
-  gridSize: {x: 7, y: 7, z: 7}
+  gridSize: {x: 7, y: 4, z: 7}
   gridCenterOffset: {x: 0, y: 0, z: 0}
   cellSize: 1
   cellHeightOverrite: 0.5
+  StartX: 0
+  StartY: 0
+  StartZ: 0
+  EndX: 6
+  EndY: 3
+  EndZ: 6
+  pathFolowerPrefab: {fileID: 0}
   debug: 1
 --- !u!1 &226309062
 GameObject:

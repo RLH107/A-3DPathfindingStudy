@@ -19,7 +19,7 @@ public class Cell_Debug : MonoBehaviour // Revise Monobehavior
         Gizmos.matrix = transform.localToWorldMatrix;
         if (walkable)
         {
-            Gizmos.color = new Color(0, 1, 0, 0.1f); /*Green*/
+            Gizmos.color = new Color(0, 1, 0, 0.05f); /*Green*/
         }
         else
         {
@@ -29,7 +29,7 @@ public class Cell_Debug : MonoBehaviour // Revise Monobehavior
         
         Gizmos.color = Color.blue;
         Gizmos.DrawCube(new Vector3(0, 0, 0), new Vector3(cellRef.cellSize * 0.05f, cellRef.cellSize * 0.05f, cellRef.cellSize * 0.05f)); //Draw Command
-        DrawPreveousCellVector();
+        //DrawPreveousCellVector();
     }
 
     // add a Control for path in serch pathfinding//
@@ -39,7 +39,7 @@ public class Cell_Debug : MonoBehaviour // Revise Monobehavior
         if(cellRef.PreveousCell != null && grid != null)
         {
             previousCellPos = new Vector3(cellRef.PreveousCell.x, cellRef.PreveousCell.y, cellRef.PreveousCell.z);
-            Debug.DrawLine(grid.CellWorldPosition(cellRef.x, cellRef.y, cellRef.z), grid.CellWorldPosition(cellRef.PreveousCell.x, cellRef.PreveousCell.y, cellRef.PreveousCell.z), Color.orange);
+            Debug.DrawLine(grid.CellWorldPosition(cellRef.x, cellRef.y, cellRef.z), grid.CellWorldPosition(cellRef.PreveousCell.x, cellRef.PreveousCell.y, cellRef.PreveousCell.z), new Color(1, 1, 0, 0.02f));
         }
     }
 }
